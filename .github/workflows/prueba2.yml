@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mensaje de inicio
+        run: echo "Iniciando proceso de integración continua..."
+
+      - name: Mensaje del pipeline
+        run: |
+          echo "El repositorio fue clonado correctamente"
+          echo "Preparando el entorno de compilación"
+          echo "Listo para ejecutar pruebas y build"
